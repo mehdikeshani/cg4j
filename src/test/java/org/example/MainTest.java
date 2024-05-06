@@ -11,6 +11,5 @@ class MainTest {
         final var file =
             new File(Objects.requireNonNull(Thread.currentThread().getContextClassLoader()
                 .getResource("app-1.0-SNAPSHOT.jar")).toURI().getPath());
-        System.out.println();
     }
 }
