@@ -1,0 +1,13 @@
+{
+  "sourceUri": "/test.group/Main.<init>()/java.lang/VoidType",
+  "callSites": [
+    {
+      "line": 6,
+      "receiverTypes": [
+        "/java.lang/Object"
+      ],
+      "invocationInstruction": "SPECIAL",
+      "targetSignature": "<init>()VoidType"
+    }
+  ]
+}
