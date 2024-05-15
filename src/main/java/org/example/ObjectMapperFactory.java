@@ -11,7 +11,6 @@ final class ObjectMapperFactory {
 
     public static ObjectMapper createObjectMapper() {
         ObjectMapper objectMapper = new ObjectMapper();
-//        objectMapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
         objectMapper.getFactory().disable(JsonGenerator.Feature.AUTO_CLOSE_TARGET);
         return objectMapper;
     }

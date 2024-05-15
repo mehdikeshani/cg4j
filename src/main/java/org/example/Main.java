@@ -25,6 +25,7 @@ public class Main implements Runnable {
         try {
             // Open the JAR file
             var jarFile = new JarFile(inputJarFile);
+
             // Get entries
             Enumeration<JarEntry> entries = jarFile.entries();
 
@@ -34,7 +35,7 @@ public class Main implements Runnable {
                 if (entry.getName().endsWith(".class")) {
                     try (var classFileInputStream = jarFile.getInputStream(entry)) {
                         var reader = new ClassReader(classFileInputStream);
-                        var visitor = new MyClassVisitor();
+                        var visitor = new MethoDefExtractor();
                         reader.accept(visitor, 0);
                     }
                 }
@@ -42,26 +43,6 @@ public class Main implements Runnable {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    static class MyClassVisitor extends ClassVisitor {
-        public MyClassVisitor() {
-            super(Opcodes.ASM9);
-        }
-
-        @Override
-        public void visit(int version, int access, String name, String signature, String superName, String[] interfaces) {
-            System.out.println("Class: " + name);
-            System.out.println("Superclass: " + superName);
-            super.visit(version, access, name, signature, superName, interfaces);
-        }
-
-        public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
-            System.out.println("Method: " + name + ", Descriptor: " + descriptor);
-            // Optionally, return a MethodVisitor to visit the method's bytecode, or return null if you don't need to visit the bytecode.
-            return null;
-        }
-
     }
 
 }
