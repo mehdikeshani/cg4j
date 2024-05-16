@@ -1,11 +1,20 @@
 package org.example;
 
-import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
+import org.example.data.CallSite;
+import org.example.data.InvokationInstruction;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
 public class MethodCallVisitor extends MethodVisitor {
+    private List<CallSite> callSites = new ArrayList<>();
+    private int currentLineNumber = -1;
+
+    public List<CallSite> getCallSites() {
+        return callSites;
+    }
 
     protected MethodCallVisitor() {
         super(Opcodes.ASM9);
@@ -18,29 +27,27 @@ public class MethodCallVisitor extends MethodVisitor {
     @Override
     public void visitMethodInsn(int opcode, String owner, String name, String descriptor, boolean isInterface) {
 
-        System.out.println("Method call: " + owner + "." + name + descriptor + " invoketype "+
-            getInvocationType(opcode));
+//        System.out.println("Method call: " + owner + "." + name + descriptor + " invoketype "+
+//            getInvocationType(opcode));
+        callSites.add(new CallSite(this.currentLineNumber,
+            getInvocationType(opcode), name+descriptor, owner));
         super.visitMethodInsn(opcode, owner, name, descriptor, isInterface);
     }
 
-    private String getInvocationType(int opcode) {
-        switch (opcode) {
-            case Opcodes.INVOKEVIRTUAL:
-                return "INVOKEVIRTUAL";
-            case Opcodes.INVOKESPECIAL:
-                return "INVOKESPECIAL";
-            case Opcodes.INVOKESTATIC:
-                return "INVOKESTATIC";
-            case Opcodes.INVOKEINTERFACE:
-                return "INVOKEINTERFACE";
-            default:
-                return "UNKNOWN";
-        }
+    private InvokationInstruction getInvocationType(int opcode) {
+        return switch (opcode) {
+            case Opcodes.INVOKEVIRTUAL -> InvokationInstruction.VIRTUAL;
+            case Opcodes.INVOKESPECIAL -> InvokationInstruction.SPECIAL;
+            case Opcodes.INVOKESTATIC -> InvokationInstruction.STATIC;
+            case Opcodes.INVOKEINTERFACE -> InvokationInstruction.INTERFACE;
+            default -> InvokationInstruction.UNKNOWN;
+        };
     }
 
     @Override
     public void visitLineNumber(int line, Label start) {
         super.visitLineNumber(line, start);
-        System.out.println("line "+ line);
+        this.currentLineNumber = line;
+//        System.out.println("line "+ line);
     }
 }

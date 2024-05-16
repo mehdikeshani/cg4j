@@ -1,13 +1,11 @@
 package org.example;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.Objects;
-import org.example.data.MethodDefinition;
+import org.example.data.ImplementedMethod;
 import org.junit.jupiter.api.Test;
 
 class ObjectMapperFactoryTest {
@@ -18,7 +16,7 @@ class ObjectMapperFactoryTest {
         final var file =
             new File(Objects.requireNonNull(Thread.currentThread().getContextClassLoader()
                 .getResource("methodInvokationExample.json")).toURI().getPath());
-        final var methodDefinition = OBJECT_MAPPER.readValue(file, MethodDefinition.class);
+        final var methodDefinition = OBJECT_MAPPER.readValue(file, ImplementedMethod.class);
         System.out.println();
 
     }

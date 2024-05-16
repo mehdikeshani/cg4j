@@ -2,9 +2,6 @@ package org.example;
 
 
 import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.Opcodes;
 import picocli.CommandLine;
 
 import java.io.IOException;
@@ -35,7 +32,7 @@ public class Main implements Runnable {
                 if (entry.getName().endsWith(".class")) {
                     try (var classFileInputStream = jarFile.getInputStream(entry)) {
                         var reader = new ClassReader(classFileInputStream);
-                        var visitor = new MethoDefExtractor();
+                        var visitor = new PackageSummaryExtractor();
                         reader.accept(visitor, 0);
                     }
                 }

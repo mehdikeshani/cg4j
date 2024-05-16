@@ -5,5 +5,6 @@ public enum InvokationInstruction {
     DYNAMIC,
     VIRTUAL,
     INTERFACE,
-    SPECIAL
+    SPECIAL,
+    UNKNOWN
 }
