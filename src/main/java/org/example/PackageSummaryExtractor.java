@@ -10,7 +10,7 @@ import org.objectweb.asm.Opcodes;
 
 class PackageSummaryExtractor extends ClassVisitor {
 
-    PackageSummary packageSummary = PackageSummary.create();
+    private PackageSummary packageSummary = PackageSummary.create();
 
     public PackageSummaryExtractor() {
         super(Opcodes.ASM9);
@@ -20,13 +20,12 @@ class PackageSummaryExtractor extends ClassVisitor {
     public void visit(int version, int access, String name, String signature, String superName,
                       String[] interfaces) {
         this.packageSummary.types().add(new Type(name, superName, interfaces));
-        System.out.println(this.packageSummary.types().toString());
         super.visit(version, access, name, signature, superName, interfaces);
     }
 
     public MethodVisitor visitMethod(int access, String name, String descriptor, String signature,
                                      String[] exceptions) {
-//        System.out.println("Method: " + name + ", Descriptor: " + descriptor);
+        System.out.println("Method: " + name + ", Descriptor: " + descriptor);
         boolean isAbstract = (access & Opcodes.ACC_ABSTRACT) != 0;
         String methodType = isAbstract ? "abstract" : "implemented";
 //        System.out.println("Visiting " + methodType + " method: " + name);
@@ -39,6 +38,10 @@ class PackageSummaryExtractor extends ClassVisitor {
                 methodCallVisitor.getCallSites()));
         }
         return methodCallVisitor;
+    }
+
+    public PackageSummary getPackageSummary() {
+        return packageSummary;
     }
 
 }
