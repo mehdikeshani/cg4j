@@ -3,9 +3,8 @@ package org.example.data;
 import java.util.ArrayList;
 import java.util.List;
 
-public record PackageSummary(List<Type> types, List<ImplementedMethod> implementedMethods,
-                             List<AbstractMethod> abstractMethods) {
-    public static PackageSummary create() {
-        return new PackageSummary(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+public record PackageSummary(String gav, List<Type> types) {
+    public static PackageSummary create(String gav) {
+        return new PackageSummary(gav, new ArrayList<>());
     }
 }

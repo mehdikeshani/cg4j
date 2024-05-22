@@ -9,7 +9,7 @@ import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
 public class MethodCallVisitor extends MethodVisitor {
-    private List<CallSite> callSites = new ArrayList<>();
+    private final List<CallSite> callSites = new ArrayList<>();
     private int currentLineNumber = -1;
 
     public List<CallSite> getCallSites() {
@@ -27,8 +27,6 @@ public class MethodCallVisitor extends MethodVisitor {
     @Override
     public void visitMethodInsn(int opcode, String owner, String name, String descriptor, boolean isInterface) {
 
-//        System.out.println("Method call: " + owner + "." + name + descriptor + " invoketype "+
-//            getInvocationType(opcode));
         callSites.add(new CallSite(this.currentLineNumber,
             getInvocationType(opcode), name+descriptor, owner));
         super.visitMethodInsn(opcode, owner, name, descriptor, isInterface);
@@ -48,6 +46,5 @@ public class MethodCallVisitor extends MethodVisitor {
     public void visitLineNumber(int line, Label start) {
         super.visitLineNumber(line, start);
         this.currentLineNumber = line;
-//        System.out.println("line "+ line);
     }
 }
