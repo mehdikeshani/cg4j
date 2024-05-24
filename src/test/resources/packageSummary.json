@@ -1,0 +1,402 @@
+{
+  "gav" : "app-1.0",
+  "types" : [ {
+    "fullName" : "inheritedandsubtyped/BClass",
+    "pkg" : "app-1.0",
+    "superClass" : "inheritedandsubtyped/AClass",
+    "superInterface" : [ "inheritedandsubtyped/IInterface" ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "inheritedandsubtyped/BClass",
+      "callSites" : [ {
+        "line" : 3,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "inheritedandsubtyped/AClass"
+      } ]
+    } ]
+  }, {
+    "fullName" : "inheritedandsubtyped/Runner",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "inheritedandsubtyped/Runner",
+      "callSites" : [ {
+        "line" : 3,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "java/lang/Object"
+      } ]
+    }, {
+      "name" : "main([Ljava/lang/String;)V",
+      "type" : "inheritedandsubtyped/Runner",
+      "callSites" : [ {
+        "line" : 6,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "inheritedandsubtyped/BClass"
+      }, {
+        "line" : 8,
+        "invocationInstruction" : "INTERFACE",
+        "targetSignature" : "m()V",
+        "receiverType" : "inheritedandsubtyped/IInterface"
+      }, {
+        "line" : 10,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "inheritedandsubtyped/CClass"
+      }, {
+        "line" : 12,
+        "invocationInstruction" : "INTERFACE",
+        "targetSignature" : "m()V",
+        "receiverType" : "inheritedandsubtyped/IInterface"
+      } ]
+    } ]
+  }, {
+    "fullName" : "inheritedandsubtyped/CClass",
+    "pkg" : "app-1.0",
+    "superClass" : "inheritedandsubtyped/BClass",
+    "superInterface" : [ ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "inheritedandsubtyped/CClass",
+      "callSites" : [ {
+        "line" : 3,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "inheritedandsubtyped/BClass"
+      } ]
+    }, {
+      "name" : "m()V",
+      "type" : "inheritedandsubtyped/CClass",
+      "callSites" : [ {
+        "line" : 6,
+        "invocationInstruction" : "VIRTUAL",
+        "targetSignature" : "println(Ljava/lang/String;)V",
+        "receiverType" : "java/io/PrintStream"
+      } ]
+    } ]
+  }, {
+    "fullName" : "inheritedandsubtyped/IInterface",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ ],
+    "implementedMethods" : [ ]
+  }, {
+    "fullName" : "inheritedandsubtyped/AClass",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "inheritedandsubtyped/AClass",
+      "callSites" : [ {
+        "line" : 3,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "java/lang/Object"
+      } ]
+    }, {
+      "name" : "m()V",
+      "type" : "inheritedandsubtyped/AClass",
+      "callSites" : [ {
+        "line" : 5,
+        "invocationInstruction" : "VIRTUAL",
+        "targetSignature" : "println(Ljava/lang/String;)V",
+        "receiverType" : "java/io/PrintStream"
+      } ]
+    } ]
+  }, {
+    "fullName" : "apppackage/AppInterface",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ ],
+    "implementedMethods" : [ ]
+  }, {
+    "fullName" : "apppackage/SuperAndThis$A2",
+    "pkg" : "app-1.0",
+    "superClass" : "apppackage/SuperAndThis$A",
+    "superInterface" : [ ],
+    "implementedMethods" : [ {
+      "name" : "<init>(I)V",
+      "type" : "apppackage/SuperAndThis$A2",
+      "callSites" : [ {
+        "line" : 36,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>(I)V",
+        "receiverType" : "apppackage/SuperAndThis$A"
+      }, {
+        "line" : 38,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "m()V",
+        "receiverType" : "apppackage/SuperAndThis$A"
+      } ]
+    }, {
+      "name" : "m()V",
+      "type" : "apppackage/SuperAndThis$A2",
+      "callSites" : [ {
+        "line" : 44,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "m()V",
+        "receiverType" : "apppackage/SuperAndThis$A"
+      }, {
+        "line" : 47,
+        "invocationInstruction" : "VIRTUAL",
+        "targetSignature" : "o()V",
+        "receiverType" : "apppackage/SuperAndThis$A2"
+      } ]
+    }, {
+      "name" : "n()V",
+      "type" : "apppackage/SuperAndThis$A2",
+      "callSites" : [ ]
+    } ]
+  }, {
+    "fullName" : "apppackage/SuperAndThis",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "apppackage/SuperAndThis",
+      "callSites" : [ {
+        "line" : 3,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "java/lang/Object"
+      } ]
+    }, {
+      "name" : "main([Ljava/lang/String;)V",
+      "type" : "apppackage/SuperAndThis",
+      "callSites" : [ {
+        "line" : 6,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>(I)V",
+        "receiverType" : "apppackage/SuperAndThis$A2"
+      }, {
+        "line" : 9,
+        "invocationInstruction" : "VIRTUAL",
+        "targetSignature" : "m()V",
+        "receiverType" : "apppackage/SuperAndThis$A"
+      }, {
+        "line" : 12,
+        "invocationInstruction" : "VIRTUAL",
+        "targetSignature" : "n()V",
+        "receiverType" : "apppackage/SuperAndThis$A"
+      } ]
+    } ]
+  }, {
+    "fullName" : "apppackage/InterfaceImplementor",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ "apppackage/AppInterface" ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "apppackage/InterfaceImplementor",
+      "callSites" : [ {
+        "line" : 3,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "java/lang/Object"
+      } ]
+    }, {
+      "name" : "m2()V",
+      "type" : "apppackage/InterfaceImplementor",
+      "callSites" : [ ]
+    } ]
+  }, {
+    "fullName" : "apppackage/App",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "apppackage/App",
+      "callSites" : [ {
+        "line" : 5,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "java/lang/Object"
+      } ]
+    }, {
+      "name" : "main([Ljava/lang/String;)V",
+      "type" : "apppackage/App",
+      "callSites" : [ {
+        "line" : 8,
+        "invocationInstruction" : "STATIC",
+        "targetSignature" : "source()V",
+        "receiverType" : "dep1package/Dep1"
+      }, {
+        "line" : 10,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "apppackage/App"
+      }, {
+        "line" : 12,
+        "invocationInstruction" : "VIRTUAL",
+        "targetSignature" : "m1()V",
+        "receiverType" : "apppackage/App"
+      }, {
+        "line" : 14,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "apppackage/InterfaceImplementor"
+      }, {
+        "line" : 16,
+        "invocationInstruction" : "INTERFACE",
+        "targetSignature" : "m2()V",
+        "receiverType" : "apppackage/AppInterface"
+      } ]
+    }, {
+      "name" : "m1()V",
+      "type" : "apppackage/App",
+      "callSites" : [ ]
+    } ]
+  }, {
+    "fullName" : "apppackage/SuperAndThis$A",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ ],
+    "implementedMethods" : [ {
+      "name" : "<init>(I)V",
+      "type" : "apppackage/SuperAndThis$A",
+      "callSites" : [ {
+        "line" : 19,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "java/lang/Object"
+      } ]
+    }, {
+      "name" : "m()V",
+      "type" : "apppackage/SuperAndThis$A",
+      "callSites" : [ {
+        "line" : 24,
+        "invocationInstruction" : "VIRTUAL",
+        "targetSignature" : "n()V",
+        "receiverType" : "apppackage/SuperAndThis$A"
+      } ]
+    }, {
+      "name" : "o()V",
+      "type" : "apppackage/SuperAndThis$A",
+      "callSites" : [ ]
+    } ]
+  }, {
+    "fullName" : "implementedmethod/Runner1",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "implementedmethod/Runner1",
+      "callSites" : [ {
+        "line" : 3,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "java/lang/Object"
+      } ]
+    }, {
+      "name" : "main([Ljava/lang/String;)V",
+      "type" : "implementedmethod/Runner1",
+      "callSites" : [ {
+        "line" : 6,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "implementedmethod/BKlass"
+      }, {
+        "line" : 8,
+        "invocationInstruction" : "INTERFACE",
+        "targetSignature" : "m()V",
+        "receiverType" : "implementedmethod/IInter"
+      }, {
+        "line" : 10,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "implementedmethod/CKlass"
+      }, {
+        "line" : 12,
+        "invocationInstruction" : "INTERFACE",
+        "targetSignature" : "m()V",
+        "receiverType" : "implementedmethod/IInter"
+      } ]
+    } ]
+  }, {
+    "fullName" : "implementedmethod/AKlass",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "implementedmethod/AKlass",
+      "callSites" : [ {
+        "line" : 3,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "java/lang/Object"
+      } ]
+    }, {
+      "name" : "m()V",
+      "type" : "implementedmethod/AKlass",
+      "callSites" : [ {
+        "line" : 5,
+        "invocationInstruction" : "VIRTUAL",
+        "targetSignature" : "println(Ljava/lang/String;)V",
+        "receiverType" : "java/io/PrintStream"
+      } ]
+    } ]
+  }, {
+    "fullName" : "implementedmethod/IInter",
+    "pkg" : "app-1.0",
+    "superClass" : "java/lang/Object",
+    "superInterface" : [ ],
+    "implementedMethods" : [ ]
+  }, {
+    "fullName" : "implementedmethod/CKlass",
+    "pkg" : "app-1.0",
+    "superClass" : "implementedmethod/BKlass",
+    "superInterface" : [ ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "implementedmethod/CKlass",
+      "callSites" : [ {
+        "line" : 3,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "implementedmethod/BKlass"
+      } ]
+    }, {
+      "name" : "m()V",
+      "type" : "implementedmethod/CKlass",
+      "callSites" : [ {
+        "line" : 5,
+        "invocationInstruction" : "VIRTUAL",
+        "targetSignature" : "println(Ljava/lang/String;)V",
+        "receiverType" : "java/io/PrintStream"
+      } ]
+    } ]
+  }, {
+    "fullName" : "implementedmethod/BKlass",
+    "pkg" : "app-1.0",
+    "superClass" : "implementedmethod/AKlass",
+    "superInterface" : [ "implementedmethod/IInter" ],
+    "implementedMethods" : [ {
+      "name" : "<init>()V",
+      "type" : "implementedmethod/BKlass",
+      "callSites" : [ {
+        "line" : 3,
+        "invocationInstruction" : "SPECIAL",
+        "targetSignature" : "<init>()V",
+        "receiverType" : "implementedmethod/AKlass"
+      } ]
+    }, {
+      "name" : "m()V",
+      "type" : "implementedmethod/BKlass",
+      "callSites" : [ {
+        "line" : 5,
+        "invocationInstruction" : "VIRTUAL",
+        "targetSignature" : "println(Ljava/lang/String;)V",
+        "receiverType" : "java/io/PrintStream"
+      } ]
+    } ]
+  } ]
+}

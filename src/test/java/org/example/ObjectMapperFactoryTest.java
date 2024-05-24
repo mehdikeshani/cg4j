@@ -5,7 +5,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.Objects;
-import org.example.data.ImplementedMethod;
+import org.example.data.PackageSummary;
 import org.junit.jupiter.api.Test;
 
 class ObjectMapperFactoryTest {
@@ -15,9 +15,11 @@ class ObjectMapperFactoryTest {
     void createObjectMapper() throws URISyntaxException, IOException {
         final var file =
             new File(Objects.requireNonNull(Thread.currentThread().getContextClassLoader()
-                .getResource("methodInvokationExample.json")).toURI().getPath());
-        final var methodDefinition = OBJECT_MAPPER.readValue(file, ImplementedMethod.class);
-        System.out.println();
+                .getResource("packageSummary.json")).toURI().getPath());
 
+        PackageSummary packageSummary = OBJECT_MAPPER.readValue(file, PackageSummary.class);
+
+        System.out.println(packageSummary);
     }
+
 }

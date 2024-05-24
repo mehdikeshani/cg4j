@@ -1,9 +1,13 @@
 package org.example.data;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.List;
 import java.util.Objects;
+import org.example.data.customdeserialization.ImplementedMethodDeserializer;
 
+@JsonDeserialize(using = ImplementedMethodDeserializer.class)
 public record ImplementedMethod(Type type, String name, List<CallSite> callSites) {
+
     @Override
     public String toString() {
         return "ImplementedMethod{" +
@@ -41,3 +45,4 @@ public record ImplementedMethod(Type type, String name, List<CallSite> callSites
         return result;
     }
 }
+

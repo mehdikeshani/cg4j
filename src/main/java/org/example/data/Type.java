@@ -1,11 +1,16 @@
 package org.example.data;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import org.example.data.customdeserialization.TypeCustomDeserializer;
 
+@JsonDeserialize(using = TypeCustomDeserializer.class)
 public record Type(PackageSummary pkg, String fullName, String superClass,
-                   String[] superInterface, List<ImplementedMethod> implementedMethods) {
+                   String[] superInterface,
+                   List<ImplementedMethod> implementedMethods) {
+
     @Override
     public String toString() {
         return "Type{" +
@@ -36,7 +41,7 @@ public record Type(PackageSummary pkg, String fullName, String superClass,
         if (!Objects.equals(superClass, type.superClass)) {
             return false;
         }
-        // Probably incorrect - comparing Object[] arrays with Arrays.equals
+
         if (!Arrays.equals(superInterface, type.superInterface)) {
             return false;
         }
@@ -53,3 +58,5 @@ public record Type(PackageSummary pkg, String fullName, String superClass,
         return result;
     }
 }
+
+
